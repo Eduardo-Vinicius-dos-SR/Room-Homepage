@@ -1,1 +1,23 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap');
+
+body {
+  font-family: 'League Spartan', sans-serif;
+}
+
+@theme {
+  --White: hsl(0, 100%, 100%);
+  --Grey-500: hsl(0, 0%, 63%);
+  --Grey-800: hsl(0, 0%, 27%);
+  --Black: hsl(0, 0%, 0%);
+}
+
+@layer components {
+  .nav-link {
+    @apply relative inline-block pb-1;
+    @apply after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2;
+    @apply after:h-[2px] after:w-0 after:bg-current;
+    @apply after:transition-all after:duration-300;
+    @apply hover:after:w-1/2 focus-visible:after:w-1/2;
+  }
+}

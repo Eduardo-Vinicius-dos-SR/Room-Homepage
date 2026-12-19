@@ -6,8 +6,8 @@ Solution to the [Frontend Mentor “Room homepage”](https://www.frontendmentor
 
 ## Links
 
-- Live site: [Link](https://room-homepage-blue.vercel.app)
-- Solution: _coming soon_
+- Live site: [Room Homepage Site](https://room-homepage-blue.vercel.app)
+- Solution: [Frontend Mentor](https://www.frontendmentor.io/solutions/room-homepage-nHCX-6Vn1Z)
 
 ## The challenge
 

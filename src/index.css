@@ -22,4 +22,10 @@
 
     @apply active:text-(--Grey-800) active:after:w-1/4;
   }
+
+  .slider-button {
+    @apply cursor-pointer px-6 py-5 hover:bg-(--Grey-800);
+    @apply focus-visible:outline-2 focus-visible:outline-offset-[-4px];
+    @apply focus-visible:outline-white;
+  }
 }

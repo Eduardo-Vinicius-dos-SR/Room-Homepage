@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 
 import hamburger from '../../assets/images/icon-hamburger.svg'
 import close from '../../assets/images/icon-close.svg'
 
 const links = [
-    { name: 'home', link: '#' },
-    { name: 'shop', link: '#' },
-    { name: 'about', link: '#' },
-    { name: 'contact', link: '#' },
+    { name: 'home', to: '/' },
+    { name: 'shop', to: '/shop' },
+    { name: 'about', to: '/about' },
+    { name: 'contact', to: '/contact' },
 ]
 
 const fade = 'transition-all duration-300 motion-reduce:transition-none'
@@ -16,7 +17,6 @@ const focus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visi
 export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-    // Fecha o menu com a tecla Esc
     useEffect(() => {
         if (!isMenuOpen) return
         const onKeyDown = (e) => e.key === 'Escape' && setIsMenuOpen(false)
@@ -41,13 +41,13 @@ export default function Header() {
                     <img src={isMenuOpen ? close : hamburger} alt={isMenuOpen ? 'Close menu' : 'Open menu'} />
                 </button>
 
-                <a
-                    href="#"
+                <Link
+                    to="/"
                     className={`${isMenuOpen ? 'invisible opacity-0' : ''} absolute left-1/2 -translate-x-1/2 text-[28px] tracking-wide ${fade} ${focus}
                         lg:visible lg:static lg:translate-x-0 lg:opacity-100`}
                 >
                     room
-                </a>
+                </Link>
 
                 <nav
                     id="main-nav"
@@ -55,11 +55,15 @@ export default function Header() {
                         ${fade} lg:visible lg:translate-x-0 lg:opacity-100`}
                 >
                     <ul className="flex items-center gap-[clamp(0.75rem,8.5vw,2rem)] text-base font-extrabold max-[340px]:text-sm">
-                        {links.map(({ name, link }) => (
+                        {links.map(({ name, to }) => (
                             <li key={name}>
-                                <a href={link} className={`nav-link ${focus}`} onClick={() => setIsMenuOpen(false)}>
+                                <NavLink
+                                    to={to}
+                                    className={({ isActive }) => `nav-link ${focus} ${isActive ? 'after:w-1/2' : ''}`}
+                                    onClick={() => setIsMenuOpen(false)}
+                                >
                                     {name}
-                                </a>
+                                </NavLink>
                             </li>
                         ))}
                     </ul>

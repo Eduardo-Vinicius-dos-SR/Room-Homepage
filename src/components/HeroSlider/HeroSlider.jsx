@@ -5,6 +5,7 @@ import arrowRight from '../../assets/images/icon-angle-right.svg'
 
 import slides from '../../data/slides'
 import ArrowIcon from '../ArrowIcon/ArrowIcon'
+import { Link } from 'react-router-dom'
 
 const wrap = (index, step) => (index + step + slides.length) % slides.length
 
@@ -47,13 +48,13 @@ export default function HeroSlider() {
                 </div>
             </div>
 
-            <div aria-live="polite" className="flex flex-col gap-4 px-8 pt-14 pb-16 lg:justify-center lg:px-[clamp(2rem,7vw,6.25rem)] lg:py-0">
+            <div aria-live="polite" className="flex flex-col gap-4 px-8 pt-14 pb-16 lg:justify-center lg:px-[clamp(2rem,6vw,6.25rem)] lg:pt-0 lg:pb-12">
                 <h1 className="text-4xl leading-[1.05] font-bold lg:text-5xl">{slide.title}</h1>
                 <p className="text-base leading-[1.4] tracking-[-0.01em] text-(--Grey-500)">{slide.description}</p>
-                <a href="#shop" className="mt-4 inline-flex w-max items-center gap-5 text-[15px] font-semibold tracking-[0.85em] uppercase transition-colors duration-300 hover:text-(--Grey-500) focus-visible:outline-2 focus-visible:outline-offset-4">
+                <Link to="/shop" className="mt-4 inline-flex w-max items-center gap-5 text-[15px] font-semibold tracking-[0.85em] uppercase transition-colors duration-300 hover:text-(--Grey-500) focus-visible:outline-2 focus-visible:outline-offset-4">
                     <span>Shop now</span>
                     <ArrowIcon />
-                </a>
+                </Link>
             </div>
         </section>
     )

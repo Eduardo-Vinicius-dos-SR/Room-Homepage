@@ -9,7 +9,7 @@ export default function Header() {
     const focus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current'
 
     return (<>
-        <header className={`${isMenuOpen ? "py-14 bg-(--White) top-0 pr-6 text-(--Black) justify-between" : "top-3 pt-2 pr-10 text-white justify-center"} fixed left-0 w-full h-20 pl-6 flex items-center z-20 transition-all duration-300 motion-reduce:transition-none`}>
+        <header className={`${isMenuOpen ? "py-14 bg-(--White) top-0 pr-6 text-(--Black) justify-between fixed" : "top-3 pt-2 pr-10 text-white justify-center absolute"} left-0 w-full h-20 pl-6 flex items-center z-20 transition-all duration-300 motion-reduce:transition-none`}>
             <button
                 type="button" className={`cursor-pointer menu ${focus}`} aria-expanded={isMenuOpen} aria-controls="main-nav" onClick={() => setIsMenuOpen(!isMenuOpen)}>
                 <img

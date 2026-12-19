@@ -4,8 +4,7 @@ import arrowLeft from '../../assets/images/icon-angle-left.svg'
 import arrowRight from '../../assets/images/icon-angle-right.svg'
 
 import slides from '../../data/slides'
-import ArrowIcon from '../ArrowIcon/ArrowIcon'
-import { Link } from 'react-router-dom'
+import ArrowLink from '../ArrowLink/ArrowLink'
 
 const wrap = (index, step) => (index + step + slides.length) % slides.length
 
@@ -34,7 +33,7 @@ export default function HeroSlider() {
     return (
         <section aria-roledescription="carousel" aria-label="Featured products" className="lg:grid lg:grid-cols-[7fr_5fr]">
             <div className="relative">
-                <picture>
+                <picture key={slide.id} className="block h-full animate-fade-in motion-reduce:animate-none">
                     <source media="(min-width: 768px)" srcSet={slide.image.desktop} />
                     <img src={slide.image.mobile} alt={slide.alt} className="h-full w-full object-cover" />
                 </picture>
@@ -48,13 +47,12 @@ export default function HeroSlider() {
                 </div>
             </div>
 
-            <div aria-live="polite" className="flex flex-col gap-4 px-8 pt-14 pb-16 lg:justify-center lg:px-[clamp(2rem,6vw,6.25rem)] lg:pt-0 lg:pb-12">
-                <h1 className="text-4xl leading-[1.05] font-bold lg:text-5xl">{slide.title}</h1>
-                <p className="text-base leading-[1.4] tracking-[-0.01em] text-(--Grey-500)">{slide.description}</p>
-                <Link to="/shop" className="mt-4 inline-flex w-max items-center gap-5 text-[15px] font-semibold tracking-[0.85em] uppercase transition-colors duration-300 hover:text-(--Grey-500) focus-visible:outline-2 focus-visible:outline-offset-4">
-                    <span>Shop now</span>
-                    <ArrowIcon />
-                </Link>
+            <div aria-live="polite" className="flex flex-col gap-1 px-8 pt-14 pb-16 lg:justify-center lg:px-[clamp(2rem,6vw,6.25rem)] lg:pt-0 lg:pb-12">
+                <div key={slide.id} className="flex flex-col gap-4 animate-fade-in motion-reduce:animate-none">
+                    <h1 className="text-4xl leading-[1.05] font-bold lg:text-[44px]">{slide.title}</h1>
+                    <p className="text-base leading-[1.4] tracking-[-0.01em] text-(--Grey-500)">{slide.description}</p>
+                </div>
+                <ArrowLink to="/shop">Shop now</ArrowLink>
             </div>
         </section>
     )

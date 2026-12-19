@@ -9,6 +9,12 @@
   --Grey-500: hsl(0, 0%, 63%);
   --Grey-800: hsl(0, 0%, 27%);
   --Black: hsl(0, 0%, 0%);
+  --animate-fade-in: fade-in 1s ease-out;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 }
 
 @layer components {

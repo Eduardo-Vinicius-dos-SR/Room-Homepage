@@ -9,7 +9,7 @@ export default function Header() {
     const focus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current'
 
     return (<>
-        <header className={`${isMenuOpen ? "py-15 bg-(--White) top-0 pr-6 text-(--Black)" : "top-3 pt-2 pr-10 text-white"} fixed left-0 w-full h-20 pl-6 flex items-center justify-center z-20 transition-all duration-300 motion-reduce:transition-none`}>
+        <header className={`${isMenuOpen ? "py-14 bg-(--White) top-0 pr-6 text-(--Black) justify-between" : "top-3 pt-2 pr-10 text-white justify-center"} fixed left-0 w-full h-20 pl-6 flex items-center z-20 transition-all duration-300 motion-reduce:transition-none`}>
             <button
                 type="button" className={`cursor-pointer menu ${focus}`} aria-expanded={isMenuOpen} aria-controls="main-nav" onClick={() => setIsMenuOpen(!isMenuOpen)}>
                 <img
@@ -17,9 +17,9 @@ export default function Header() {
                     alt={isMenuOpen ? 'Close menu' : 'Open menu'}
                 />
             </button>
-            <h1 className={`${isMenuOpen ? 'invisible opacity-0' : 'visible opacity-100'} text-[26px] tracking-wide font-semibold mx-auto transition-all duration-200 motion-reduce:transition-none`}>room</h1>
+            <h2 className={`${isMenuOpen ? 'invisible opacity-0' : 'visible opacity-100'} text-[28px] tracking-wide font-base mx-auto transition-all duration-200 motion-reduce:transition-none`}>room</h2>
             <nav id="main-nav" className={`${isMenuOpen ? 'visible opacity-100 translate-x-0' : 'invisible opacity-0 translate-x-4'} absolute right-6 transition-all duration-300 motion-reduce:transition-none`}>
-                <ul className="nav-list flex items-center gap-6 font-extrabold text-[13px]">
+                <ul className="pl-20 flex items-center justify-center gap-7 font-extrabold text-base flex-wrap">
                     {links.map((item) => (
                         <li key={item.name}><a href={item.link} className={`nav-link ${focus}`} rel="noopener noreferrer">{item.name}</a></li>
                     ))}

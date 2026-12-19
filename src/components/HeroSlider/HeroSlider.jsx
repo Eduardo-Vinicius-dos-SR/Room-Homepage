@@ -5,6 +5,7 @@ import arrowRight from '../../assets/images/icon-angle-right.svg'
 import arrow from '../../assets/images/icon-arrow.svg'
 
 import slides from '../../data/slides'
+import ArrowIcon from '../ArrowIcon/ArrowIcon'
 
 export default function HeroSlider() {
     const [index, setIndex] = useState(0)
@@ -39,12 +40,12 @@ export default function HeroSlider() {
                 </div>
             </div>
 
-            <div aria-live="polite">
-                <h2 className="text-3xl font-semibold">{slide.title}</h2>
-                <p className="text-gray-600">{slide.description}</p>
-                <a href="#shop" className="inline-flex items-center gap-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+            <div aria-live="polite" className="flex flex-col p-7 pt-14 gap-3">
+                <h1 className="text-4xl font-bold">{slide.title}</h1>
+                <p className="text-(--Grey-500) text-base leading-[1.4]">{slide.description}</p>
+                <a href="#shop" className="w-max inline-flex items-center hover:text-(--Grey-500) transition-colors duration-300 mt-6 mb-10 font-semibold text-[15px] uppercase tracking-[0.85em] gap-5 focus-visible:outline-2 focus-visible:outline-offset-4">
                     <span>Shop now</span>
-                    <img src={arrow} alt="" />
+                    <ArrowIcon />
                 </a>
             </div>
         </section>

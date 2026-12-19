@@ -30,9 +30,16 @@ export default function HeroSlider() {
         return () => window.removeEventListener('keydown', onKeyDown)
     }, [])
 
+    useEffect(() => {
+        const isDesktop = window.matchMedia('(min-width: 768px)').matches
+        slides.forEach(({ image }) => {
+            new Image().src = isDesktop ? image.desktop : image.mobile
+        })
+    }, [])
+
     return (
-        <section aria-roledescription="carousel" aria-label="Featured products" className="lg:grid lg:grid-cols-[7fr_5fr]">
-            <div className="relative">
+        <section aria-roledescription="carousel" aria-label="Featured products" className="lg:grid lg:grid-cols-[7fr_5fr] lg:overflow-hidden">
+            <div className="relative aspect-[375/360] md:aspect-[840/534] lg:self-stretch">
                 <picture key={slide.id} className="block h-full animate-fade-in motion-reduce:animate-none">
                     <source media="(min-width: 768px)" srcSet={slide.image.desktop} />
                     <img src={slide.image.mobile} alt={slide.alt} className="h-full w-full object-cover" />

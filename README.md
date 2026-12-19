@@ -6,8 +6,8 @@ Solution to the [Frontend Mentor “Room homepage”](https://www.frontendmentor
 
 ## Links
 
-- Live site: _coming soon_
-- Repository: _coming soon_
+- Live site: [Room Homepage Site](https://room-homepage-blue.vercel.app)
+- Solution: [Frontend Mentor](https://www.frontendmentor.io/solutions/room-homepage-nHCX-6Vn1Z)
 
 ## The challenge
 
@@ -96,7 +96,7 @@ src/
 - [x] Hover and focus states
 - [x] Keyboard navigation
 - [x] Routes and extra pages
-- [ ] Deploy
+- [x] Deploy
 
 ## What I learned
 

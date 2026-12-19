@@ -50,10 +50,7 @@ export default function Contact() {
                         <textarea id="message" name="message" rows="5" required className={inputClass} />
                     </div>
 
-                    <button
-                        type="submit"
-                        className="w-max cursor-pointer bg-(--Black) px-10 py-4 text-[15px] font-semibold tracking-[0.5em] text-white uppercase transition-colors duration-300 hover:bg-(--Grey-800) focus-visible:outline-2 focus-visible:outline-offset-4"
-                    >
+                    <button type="submit" className="w-max cursor-pointer bg-(--Black) px-10 py-4 text-[15px] font-semibold tracking-[0.5em] text-white uppercase transition-colors duration-300 hover:bg-(--Grey-800) focus-visible:outline-2 focus-visible:outline-offset-4" >
                         Send
                     </button>
 

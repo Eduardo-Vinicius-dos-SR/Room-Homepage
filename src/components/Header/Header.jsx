@@ -26,42 +26,18 @@ export default function Header() {
 
     return (
         <>
-            <header
-                className={`${isMenuOpen ? 'fixed bg-(--White) text-(--Black)' : 'absolute text-white'}
-                    top-0 left-0 z-20 flex h-[110px] w-full items-center justify-between px-6 ${fade}
-                    lg:absolute lg:h-[138px] lg:justify-start lg:gap-14 lg:bg-transparent lg:px-16 lg:text-white`}
-            >
-                <button
-                    type="button"
-                    className={`cursor-pointer lg:hidden ${focus}`}
-                    aria-expanded={isMenuOpen}
-                    aria-controls="main-nav"
-                    onClick={() => setIsMenuOpen(!isMenuOpen)}
-                >
+            <header className={`${isMenuOpen ? 'fixed bg-(--White) text-(--Black)' : 'absolute text-white'} top-0 left-0 z-20 flex h-[110px] w-full items-center justify-between px-6 ${fade} lg:absolute lg:h-[138px] lg:justify-start lg:gap-14 lg:bg-transparent lg:px-16 lg:text-white`} >
+                <button type="button" className={`cursor-pointer lg:hidden ${focus}`} aria-expanded={isMenuOpen} aria-controls="main-nav" onClick={() => setIsMenuOpen(!isMenuOpen)} >
                     <img src={isMenuOpen ? close : hamburger} alt={isMenuOpen ? 'Close menu' : 'Open menu'} />
                 </button>
 
-                <Link
-                    to="/"
-                    className={`${isMenuOpen ? 'invisible opacity-0' : ''} absolute left-1/2 -translate-x-1/2 text-[28px] tracking-wide ${fade} ${focus}
-                        lg:visible lg:static lg:translate-x-0 lg:opacity-100`}
-                >
-                    room
-                </Link>
+                <Link to="/" className={`${isMenuOpen ? 'invisible opacity-0' : ''} absolute left-1/2 -translate-x-1/2 text-[28px] tracking-wide ${fade} ${focus} lg:visible lg:static lg:translate-x-0 lg:opacity-100`}>room</Link>
 
-                <nav
-                    id="main-nav"
-                    className={`${isMenuOpen ? 'visible opacity-100 translate-x-0' : 'invisible opacity-0 translate-x-4'}
-                        ${fade} lg:visible lg:translate-x-0 lg:opacity-100`}
-                >
-                    <ul className="flex items-center gap-[clamp(0.75rem,8.5vw,2rem)] text-base font-extrabold max-[340px]:text-sm">
+                <nav id="main-nav" className={`${isMenuOpen ? 'visible opacity-100 translate-x-0' : 'invisible opacity-0 translate-x-4'} ${fade} lg:visible lg:translate-x-0 lg:opacity-100`} >
+                    <ul className="flex items-center gap-[clamp(0.75rem,8.5vw,2rem)] text-base font-bold lg:font-semibold max-[340px]:text-sm">
                         {links.map(({ name, to }) => (
                             <li key={name}>
-                                <NavLink
-                                    to={to}
-                                    className={({ isActive }) => `nav-link ${focus} ${isActive ? 'after:w-1/2' : ''}`}
-                                    onClick={() => setIsMenuOpen(false)}
-                                >
+                                <NavLink to={to} className={({ isActive }) => `nav-link ${focus} ${isActive ? 'after:w-1/2' : ''}`} onClick={() => setIsMenuOpen(false)} >
                                     {name}
                                 </NavLink>
                             </li>
@@ -70,11 +46,7 @@ export default function Header() {
                 </nav>
             </header>
 
-            <div
-                className={`${isMenuOpen ? 'visible opacity-100' : 'invisible opacity-0'} fixed inset-0 z-10 bg-black/50 ${fade} lg:hidden`}
-                aria-hidden="true"
-                onClick={() => setIsMenuOpen(false)}
-            />
+            <div className={`${isMenuOpen ? 'visible opacity-100' : 'invisible opacity-0'} fixed inset-0 z-10 bg-black/50 ${fade} lg:hidden`} aria-hidden="true" onClick={() => setIsMenuOpen(false)} />
         </>
     )
 }

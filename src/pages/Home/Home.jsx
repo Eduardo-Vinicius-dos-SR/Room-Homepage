@@ -11,11 +11,7 @@ export default function Home() {
             <HeroSlider />
 
             <section aria-labelledby="about-title" className="lg:grid lg:grid-cols-[21fr_29fr_22fr]">
-                <img
-                    src={backgroundDark}
-                    alt="Dark room with two armchairs and a round table holding a bowl"
-                    className={imageClass}
-                />
+                <img src={backgroundDark} alt="Dark room with two armchairs and a round table holding a bowl" className={imageClass} />
 
                 <div className="flex flex-col gap-4 px-8 py-12 lg:justify-center lg:px-12 lg:py-0">
                     <h2 id="about-title" className="text-[14px] font-bold tracking-[0.5em] uppercase">

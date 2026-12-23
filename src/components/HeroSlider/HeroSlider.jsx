@@ -48,13 +48,13 @@ export default function HeroSlider() {
                 <div className="absolute right-0 bottom-0 flex bg-black lg:right-auto lg:left-full">
                     {controls.map(({ label, icon, step }) => (
                         <button key={label} type="button" className={controlClass} aria-label={label} onClick={() => setIndex((i) => wrap(i, step))} >
-                            <img src={icon} alt="" className="w-2.5" />
+                            <img src={icon} alt={label} className="w-2.5" />
                         </button>
                     ))}
                 </div>
             </div>
 
-            <div aria-live="polite" className="flex flex-col gap-1 px-8 pt-14 pb-16 lg:justify-center lg:px-[clamp(2rem,6vw,6.25rem)] lg:pt-0 lg:pb-12">
+            <div aria-live="polite" className="flex flex-col gap-1 px-8 pt-14 pb-16 lg:justify-center lg:px-[clamp(2rem,6vw,6.25rem)] lg:pt-0 lg:pb-28">
                 <div key={slide.id} className="flex flex-col gap-4 animate-fade-in motion-reduce:animate-none">
                     <h1 className="text-4xl leading-[1.05] font-bold lg:text-[44px]">{slide.title}</h1>
                     <p className="text-base leading-[1.4] tracking-[-0.01em] text-(--Grey-500)">{slide.description}</p>

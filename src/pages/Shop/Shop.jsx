@@ -8,6 +8,8 @@ import products from '../../data/products'
 export default function Shop() {
     return (
         <>
+            <title>Shop | Room</title>
+            
             <PageHero title="Shop our collection" image={{ desktop, mobile }} />
 
             <section aria-labelledby="products-title" className="px-8 py-14 lg:px-16 lg:py-20">

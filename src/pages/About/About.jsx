@@ -17,6 +17,8 @@ const textClass = 'text-base leading-[1.4] text-(--Grey-500)'
 export default function About() {
     return (
         <>
+            <title>About | Room</title>
+            
             <PageHero title="About room" image={{ desktop, mobile }} />
 
             <section aria-labelledby="story-title" className="lg:grid lg:grid-cols-2">

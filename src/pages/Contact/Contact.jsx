@@ -24,6 +24,8 @@ export default function Contact() {
 
     return (
         <>
+            <title>Contact | Room</title>
+
             <PageHero title="Contact us" image={{ desktop, mobile }} />
 
             <section aria-labelledby="contact-title" className="px-8 py-14 lg:grid lg:grid-cols-2 lg:gap-16 lg:px-16 lg:py-20">

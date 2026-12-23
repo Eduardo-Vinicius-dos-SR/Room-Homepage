@@ -8,6 +8,8 @@ const imageClass = 'h-full w-full object-cover'
 export default function Home() {
     return (
         <>
+            <title>Home | Room</title>
+            
             <HeroSlider />
 
             <section aria-labelledby="about-title" className="lg:grid lg:grid-cols-[21fr_29fr_22fr]">

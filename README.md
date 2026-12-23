@@ -58,8 +58,6 @@ Production build:
 npm run build
 ```
 
-When deploying to Netlify, `public/_redirects` makes every route fall back to `index.html`. Other hosts need an equivalent setting.
-
 ## Project structure
 
 ```text

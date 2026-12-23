@@ -38,7 +38,7 @@ export default function HeroSlider() {
     }, [])
 
     return (
-        <section aria-roledescription="carousel" aria-label="Featured products" className="lg:grid lg:grid-cols-[7fr_5fr] lg:overflow-hidden">
+        <section aria-roledescription="carousel" aria-label="Featured products" className="lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
             <div className="relative aspect-[375/360] md:aspect-[840/534] lg:self-stretch">
                 <picture key={slide.id} className="block h-full animate-fade-in motion-reduce:animate-none">
                     <source media="(min-width: 768px)" srcSet={slide.image.desktop} />
@@ -48,16 +48,16 @@ export default function HeroSlider() {
                 <div className="absolute right-0 bottom-0 flex bg-black lg:right-auto lg:left-full">
                     {controls.map(({ label, icon, step }) => (
                         <button key={label} type="button" className={controlClass} aria-label={label} onClick={() => setIndex((i) => wrap(i, step))} >
-                            <img src={icon} alt={label} className="w-2.5" />
+                            <img src={icon} alt="" className="w-2.5" />
                         </button>
                     ))}
                 </div>
             </div>
 
-            <div aria-live="polite" className="flex flex-col gap-1 px-8 pt-14 pb-16 lg:justify-center lg:px-[clamp(2rem,6vw,6.25rem)] lg:pt-0 lg:pb-28">
-                <div key={slide.id} className="flex flex-col gap-4 animate-fade-in motion-reduce:animate-none">
-                    <h1 className="text-4xl leading-[1.05] font-bold lg:text-[44px]">{slide.title}</h1>
-                    <p className="text-base leading-[1.4] tracking-[-0.01em] text-(--Grey-500)">{slide.description}</p>
+            <div aria-live="polite" className="flex flex-col gap-1 px-8 pt-14 pb-16 lg:justify-center lg:px-[clamp(2rem,7vw,6.25rem)] lg:pt-5 lg:pb-28">
+                <div key={slide.id} className="flex flex-col gap-5 animate-fade-in motion-reduce:animate-none">
+                    <h1 className="text-4xl leading-none font-semibold lg:text-[clamp(2rem,3.05vw,2.75rem)]">{slide.title}</h1>
+                    <p className="text-base leading-[1.4] tracking-[-0.015em] lg:text-[clamp(0.875rem,1.11vw,1rem)] text-(--Grey-500)">{slide.description}</p>
                 </div>
                 <ArrowLink to="/shop">Shop now</ArrowLink>
             </div>
